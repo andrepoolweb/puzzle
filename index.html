@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puzzle Deslizante 5x5</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧩 Puzzle Deslizante 5x5</h1>
+            <p class="subtitle">Ordena las piezas deslizándolas al espacio vacío</p>
+        </header>
+
+        <!-- Pantalla de selección de imagen -->
+        <section id="seleccion" class="seleccion-pantalla">
+            <h2>Elige una imagen para armar</h2>
+            <div id="galeria" class="galeria">
+                <!-- Las imágenes se cargarán dinámicamente desde JS -->
+            </div>
+            <div class="agregar-imagen">
+                <p>¿Quieres agregar tus propias imágenes?</p>
+                <input type="file" id="inputImagen" accept="image/*">
+                <label for="inputImagen" class="btn-upload">📁 Subir imagen propia</label>
+            </div>
+        </section>
+
+        <!-- Pantalla de juego -->
+        <section id="juego" class="juego-pantalla oculto">
+            <div class="info-juego">
+                <div class="stat">
+                    <span class="stat-label">Movimientos</span>
+                    <span id="movimientos" class="stat-value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Tiempo</span>
+                    <span id="tiempo" class="stat-value">00:00</span>
+                </div>
+            </div>
+
+            <div class="contenedor-puzzle">
+                <div id="puzzle" class="puzzle-grid"></div>
+                <div class="preview">
+                    <p>Vista previa:</p>
+                    <img id="imagenPreview" src="" alt="Vista previa">
+                </div>
+            </div>
+
+            <div class="controles">
+                <button id="btnMezclar" class="btn btn-primary">🔀 Mezclar</button>
+                <button id="btnReiniciar" class="btn btn-secondary">🔄 Reiniciar</button>
+                <button id="btnVolver" class="btn btn-secondary">← Volver al menú</button>
+            </div>
+        </section>
+
+        <!-- Modal de victoria -->
+        <div id="modalVictoria" class="modal oculto">
+            <div class="modal-contenido">
+                <h2>🎉 ¡Felicidades!</h2>
+                <p>Has completado el puzzle</p>
+                <div class="resultados">
+                    <p>Movimientos: <span id="movFinales">0</span></p>
+                    <p>Tiempo: <span id="tiempoFinal">00:00</span></p>
+                </div>
+                <button id="btnJugarOtra" class="btn btn-primary">Jugar de nuevo</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
